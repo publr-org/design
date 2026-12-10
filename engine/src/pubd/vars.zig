@@ -121,6 +121,28 @@ pub const Index = struct {
         return firstValue(v);
     }
 
+    /// A value that is a string with nothing to unescape, a number, a boolean or null,
+    /// read straight from its text; null for anything else.
+    fn quick(json: []const u8) ?Value {
+        if (json.len == 0) return null;
+        switch (json[0]) {
+            '"' => {
+                if (json.len < 2 or json[json.len - 1] != '"') return null;
+                const inner = json[1 .. json.len - 1];
+                if (std.mem.indexOfAny(u8, inner, "\\\"") != null) return null;
+                return .{ .string = inner };
+            },
+            '-', '0'...'9' => {
+                const number = std.fmt.parseFloat(f64, json) catch return null;
+                return .{ .float = number };
+            },
+            't' => return if (std.mem.eql(u8, json, "true")) .{ .bool = true } else null,
+            'f' => return if (std.mem.eql(u8, json, "false")) .{ .bool = false } else null,
+            'n' => return if (std.mem.eql(u8, json, "null")) .null else null,
+            else => return null,
+        }
+    }
+
     /// What variable `ref` is worth under `modes`, aliases followed (each in its own
     /// collection's mode there). Null when it is not in the document, or loops.
     pub fn resolve(ix: *const Index, scratch: Allocator, ref: []const u8, modes: []const m.ModeChoice) ?Resolved {
@@ -131,7 +153,9 @@ pub const Index = struct {
         if (depth > max_depth) return null;
         const v = ix.lookup(ref) orelse return null;
         const json = ix.valueAt(v, modes) orelse return null;
-        const val = read.parseValue(scratch, json) catch return null;
+        // Most values are a plain string (a colour) or a number: read as they lie, the JSON
+        // parser only for an alias or a composition.
+        const val = quick(json) orelse read.parseValue(scratch, json) catch return null;
         return ix.valueOf(scratch, v.type, val, modes, depth);
     }
 
