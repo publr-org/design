@@ -11,11 +11,11 @@ import { PdIcon } from "./PdIcon.ptsx";
 import { addStop, closePicker, eyedrop, moveStop, pick, picker, pickStop, removeStop, setType, typedAlpha, typedHex } from "./picker";
 
 const TYPES = [
-  { key: "solid", label: "Solid" },
-  { key: "linear", label: "Linear" },
-  { key: "radial", label: "Radial" },
-  { key: "angular", label: "Angular" },
-  { key: "diamond", label: "Diamond" },
+  { key: "solid", get label() { return Publr.t("Solid"); } },
+  { key: "linear", get label() { return Publr.t("Linear"); } },
+  { key: "radial", get label() { return Publr.t("Radial"); } },
+  { key: "angular", get label() { return Publr.t("Angular"); } },
+  { key: "diamond", get label() { return Publr.t("Diamond"); } },
 ];
 
 export function PaintPicker() {
@@ -41,7 +41,7 @@ export function PaintPicker() {
                     data-pd-paint-type={t.key}
                     onClick={() => setType(t.key)}
                   >
-                    {Publr.t(t.label)}
+                    {t.label}
                   </button>
                 ))}
               </div>

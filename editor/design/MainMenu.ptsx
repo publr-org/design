@@ -28,7 +28,7 @@ function ActionItem({ action }: ActionItemProps) {
   return (
     <DropdownMenuItem size="xs" disabled={!usable(action) && !requestable(action)} onClick={() => runAction(action)}>
       <span class="flex w-4 shrink-0 items-center">{action.checked?.() ? <PdIcon name="check" size={16} /> : ""}</span>
-      <span class={["min-w-0 flex-1 truncate", requestable(action) ? "opacity-40" : ""]}>{Publr.t(action.label)}</span>
+      <span class={["min-w-0 flex-1 truncate", requestable(action) ? "opacity-40" : ""]}>{action.label}</span>
       <span class={["shrink-0 pl-3", requestable(action) ? "opacity-30" : "opacity-60"]}>{keyOf(action)}</span>
       {requestable(action) && (
         <span class="-mr-1 flex shrink-0 items-center pl-1 opacity-60" title={Publr.t("Not built yet: upvote it")} data-pd-requestable>
@@ -52,7 +52,7 @@ function Entries({ items }: EntriesProps) {
           <DropdownMenu key={k} sub>
             <DropdownMenuSubTrigger size="xs">
               <span class="w-4 shrink-0"></span>
-              {Publr.t(entry.label)}
+              {entry.label}
             </DropdownMenuSubTrigger>
             <DropdownMenuContent align="sub" size="xs" classes="w-[240px]">
               {entry.items.map((a, j) => (a === "-" ? <DropdownMenuSeparator key={j} size="xs" /> : <ActionItem key={a.id} action={a} />))}
@@ -71,7 +71,7 @@ type SubmenuProps = { label: string; items: Entry[] };
 function Submenu({ label, items }: SubmenuProps) {
   return (
     <DropdownMenu sub>
-      <DropdownMenuSubTrigger size="xs">{Publr.t(label)}</DropdownMenuSubTrigger>
+      <DropdownMenuSubTrigger size="xs">{label}</DropdownMenuSubTrigger>
       <DropdownMenuContent align="sub" size="xs" classes="w-[260px]">
         <Entries items={items} />
       </DropdownMenuContent>
@@ -118,7 +118,7 @@ function MainMenuBody() {
             {Publr.t("Libraries")}
           </DropdownMenuItem>
           <DropdownMenuSeparator size="xs" />
-          <Submenu label="Help and account" items={HELP} />
+          <Submenu label={Publr.t("Help and account")} items={HELP} />
         </div>
       ) : (
         <div>

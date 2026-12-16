@@ -57,16 +57,16 @@ import { change, changeSystem, currentDoc, phased, sys } from "./store";
 
 const ADDABLE: Partial<Record<SectionKey, { kind: ItemKind; label: string }[]>> = {
   tokens: [
-    { kind: "color", label: "Add colour" },
-    { kind: "spacing", label: "Add spacing" },
-    { kind: "radius", label: "Add radius" },
-    { kind: "shadow", label: "Add shadow" },
+    { kind: "color", get label() { return Publr.t("Add colour"); } },
+    { kind: "spacing", get label() { return Publr.t("Add spacing"); } },
+    { kind: "radius", get label() { return Publr.t("Add radius"); } },
+    { kind: "shadow", get label() { return Publr.t("Add shadow"); } },
   ],
-  fonts: [{ kind: "font", label: "Add font" }],
-  containers: [{ kind: "container", label: "Add container" }],
-  semantic: [{ kind: "role", label: "Add role" }],
-  typescale: [{ kind: "type", label: "Add style" }],
-  breakpoints: [{ kind: "breakpoint", label: "Add breakpoint" }],
+  fonts: [{ kind: "font", get label() { return Publr.t("Add font"); } }],
+  containers: [{ kind: "container", get label() { return Publr.t("Add container"); } }],
+  semantic: [{ kind: "role", get label() { return Publr.t("Add role"); } }],
+  typescale: [{ kind: "type", get label() { return Publr.t("Add style"); } }],
+  breakpoints: [{ kind: "breakpoint", get label() { return Publr.t("Add breakpoint"); } }],
 };
 
 const KIND_LABEL: Record<ItemKind, string> = {
@@ -633,7 +633,7 @@ function SectionPane() {
       <Label text={view.count} />
       {view.adds.map((a) => (
         <button key={a.kind} type="button" class="h-6 rounded-[5px] bg-[var(--pd-bg-2)] px-2 text-left text-[11px] hover:outline hover:outline-1 hover:outline-[var(--pd-border)]" data-pd-system-add={a.kind} onClick={() => addFromChip(a.kind)}>
-          + {Publr.t(a.label)}
+          + {a.label}
         </button>
       ))}
     </Section>

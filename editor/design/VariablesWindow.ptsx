@@ -92,10 +92,10 @@ import { shell } from "./store";
 const menu = { row: "", mode: "", collection: "", group: "" };
 
 const TYPES: { type: VarType; label: string }[] = [
-  { type: "color", label: "Color" },
-  { type: "number", label: "Number" },
-  { type: "string", label: "String" },
-  { type: "boolean", label: "Boolean" },
+  { type: "color", get label() { return Publr.t("Color"); } },
+  { type: "number", get label() { return Publr.t("Number"); } },
+  { type: "string", get label() { return Publr.t("String"); } },
+  { type: "boolean", get label() { return Publr.t("Boolean"); } },
 ];
 
 /** A field that just opened takes the keys, its text selected (the window itself never
@@ -280,11 +280,11 @@ function TableRow({ row }: { row: VarRow }) {
 }
 
 const TYPE_FILTERS: { type: TypeFilter; label: string }[] = [
-  { type: "", label: "All types" },
-  { type: "color", label: "Color" },
-  { type: "number", label: "Number" },
-  { type: "string", label: "String" },
-  { type: "boolean", label: "Boolean" },
+  { type: "", get label() { return Publr.t("All types"); } },
+  { type: "color", get label() { return Publr.t("Color"); } },
+  { type: "number", get label() { return Publr.t("Number"); } },
+  { type: "string", get label() { return Publr.t("String"); } },
+  { type: "boolean", get label() { return Publr.t("Boolean"); } },
 ];
 
 /** The right-click menu on a collection, and the Collections header's options. */
@@ -569,7 +569,7 @@ function FullBar() {
               <DropdownMenuItem key={f.type || "all"} size="xs" onClick={() => setTypeFilter(f.type)}>
                 <span class="flex w-4 items-center justify-center">{vars.typeFilter === f.type && <PdIcon name="check" size={16} />}</span>
                 <span class="flex-1" data-pd-filter-type={f.type || "all"}>
-                  {Publr.t(f.label)}
+                  {f.label}
                 </span>
               </DropdownMenuItem>
             ))}
@@ -714,7 +714,7 @@ export function VariablesWindow() {
                                     <PdIcon name={TYPE_ICON[t.type]} size={20} classes="-m-0.5" />
                                   </span>
                                   <span class="flex-1" data-pd-create-type={t.type}>
-                                    {Publr.t(t.label)}
+                                    {t.label}
                                   </span>
                                 </DropdownMenuItem>
                               ))}

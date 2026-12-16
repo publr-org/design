@@ -90,10 +90,10 @@ import { openRequest } from "./requests";
 /** The Prototype tab's sections, as Figma has them: none built yet, each opens its
  * feature request. */
 const PROTOTYPE = [
-  { title: "Flow starting point", feature: "prototyping/flow-starting-points" },
-  { title: "Interactions", feature: "prototyping/on-click-on-tap" },
-  { title: "Scroll behavior", feature: "prototyping/overflow-scrolling" },
-  { title: "Show prototype settings", feature: "prototyping/device-and-model" },
+  { get title() { return Publr.t("Flow starting point"); }, feature: "prototyping/flow-starting-points" },
+  { get title() { return Publr.t("Interactions"); }, feature: "prototyping/on-click-on-tap" },
+  { get title() { return Publr.t("Scroll behavior"); }, feature: "prototyping/overflow-scrolling" },
+  { get title() { return Publr.t("Show prototype settings"); }, feature: "prototyping/device-and-model" },
 ];
 
 const ALIGN_H = [
@@ -306,7 +306,7 @@ export function RightPanel() {
                 data-pd-requestable={row.feature}
                 onClick={() => openRequest(row.feature)}
               >
-                <span class="flex-1 opacity-40">{Publr.t(row.title)}</span>
+                <span class="flex-1 opacity-40">{row.title}</span>
                 <span class="flex h-6 w-6 items-center justify-center opacity-60">
                   <PdIcon name="upvote" size={16} />
                 </span>

@@ -40,10 +40,10 @@ function Row({ label, value, dot = "", title = "" }: RowProps) {
 }
 
 const TIPS = [
-  { lead: "Close files you are not using.", rest: "Each open file keeps its own memory until it is let go." },
-  { lead: "Split very large pages.", rest: "Pages you looked at longest ago are let go when room is needed, so the biggest page is what has to fit." },
-  { lead: "Clean up layers and components.", rest: "Delete hidden layers you don't need and reduce nested layers, especially in components." },
-  { lead: "Place images at the size they are shown.", rest: "A large image takes more memory the closer you zoom in on it." },
+  { get lead() { return Publr.t("Close files you are not using."); }, get rest() { return Publr.t("Each open file keeps its own memory until it is let go."); } },
+  { get lead() { return Publr.t("Split very large pages."); }, get rest() { return Publr.t("Pages you looked at longest ago are let go when room is needed, so the biggest page is what has to fit."); } },
+  { get lead() { return Publr.t("Clean up layers and components."); }, get rest() { return Publr.t("Delete hidden layers you don't need and reduce nested layers, especially in components."); } },
+  { get lead() { return Publr.t("Place images at the size they are shown."); }, get rest() { return Publr.t("A large image takes more memory the closer you zoom in on it."); } },
 ];
 
 function windowKey(event: KeyboardEvent): void {
@@ -98,7 +98,7 @@ export function MemoryWindow() {
             <ul class="mt-2 list-disc pl-4 leading-4">
               {TIPS.map((tip) => (
                 <li key={tip.lead} class="mt-2">
-                  <span class="font-[550]">{Publr.t(tip.lead)}</span> {Publr.t(tip.rest)}
+                  <span class="font-[550]">{tip.lead}</span> {tip.rest}
                 </li>
               ))}
             </ul>

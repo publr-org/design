@@ -942,7 +942,20 @@ export function groupSelection(): void {
 
 // ------------------------------------------------------------ variables
 
-const TYPE_NAMES: Record<VarType, string> = { color: "Color", number: "Number", string: "String", boolean: "Boolean" };
+const TYPE_NAMES: Record<VarType, string> = {
+  get color() {
+    return Publr.t("Color");
+  },
+  get number() {
+    return Publr.t("Number");
+  },
+  get string() {
+    return Publr.t("String");
+  },
+  get boolean() {
+    return Publr.t("Boolean");
+  },
+};
 const START: Record<VarType, unknown> = { color: "#ffffff", number: 0, string: "", boolean: true };
 
 /** A new variable of `type` in the group shown, named after its type, ready to rename. */
@@ -952,7 +965,7 @@ export function createVariable(type: VarType): void {
   if (!c || vars.readOnly) return;
   const prefix = vars.group ? `${vars.group}/` : "";
   const own = varsOf(c);
-  const name = prefix + freeName(Publr.t(TYPE_NAMES[type]), own.filter((v) => groupOf(v.name) === vars.group).map((v) => leaf(v.name)));
+  const name = prefix + freeName(TYPE_NAMES[type], own.filter((v) => groupOf(v.name) === vars.group).map((v) => leaf(v.name)));
   const values: Record<string, unknown> = {};
   for (const m of c.modes) values[m.id] = START[type];
   const v: RawVar = { id: newId("VariableID"), name, collection: c.id, type, values };
@@ -1346,30 +1359,30 @@ export function typedColorAlpha(percent: number): void {
 
 const SCOPES: Record<VarType, { key: string; label: string; indent?: boolean }[]> = {
   color: [
-    { key: "all-fills", label: "All fills" },
-    { key: "frame-fill", label: "Frame", indent: true },
-    { key: "shape-fill", label: "Shape", indent: true },
-    { key: "text-fill", label: "Text", indent: true },
-    { key: "stroke", label: "Stroke" },
-    { key: "effect-color", label: "Effects" },
+    { key: "all-fills", get label() { return Publr.t("All fills"); } },
+    { key: "frame-fill", get label() { return Publr.t("Frame"); }, indent: true },
+    { key: "shape-fill", get label() { return Publr.t("Shape"); }, indent: true },
+    { key: "text-fill", get label() { return Publr.t("Text"); }, indent: true },
+    { key: "stroke", get label() { return Publr.t("Stroke"); } },
+    { key: "effect-color", get label() { return Publr.t("Effects"); } },
   ],
   number: [
-    { key: "corner-radius", label: "Corner radius" },
-    { key: "width-height", label: "Width and height" },
-    { key: "gap", label: "Gap" },
-    { key: "stroke-float", label: "Stroke" },
-    { key: "opacity", label: "Layer opacity" },
-    { key: "effect-float", label: "Effects" },
-    { key: "font-size", label: "Font size" },
-    { key: "line-height", label: "Line height" },
-    { key: "letter-spacing", label: "Letter spacing" },
-    { key: "paragraph-spacing", label: "Paragraph spacing" },
-    { key: "paragraph-indent", label: "Paragraph indent" },
+    { key: "corner-radius", get label() { return Publr.t("Corner radius"); } },
+    { key: "width-height", get label() { return Publr.t("Width and height"); } },
+    { key: "gap", get label() { return Publr.t("Gap"); } },
+    { key: "stroke-float", get label() { return Publr.t("Stroke"); } },
+    { key: "opacity", get label() { return Publr.t("Layer opacity"); } },
+    { key: "effect-float", get label() { return Publr.t("Effects"); } },
+    { key: "font-size", get label() { return Publr.t("Font size"); } },
+    { key: "line-height", get label() { return Publr.t("Line height"); } },
+    { key: "letter-spacing", get label() { return Publr.t("Letter spacing"); } },
+    { key: "paragraph-spacing", get label() { return Publr.t("Paragraph spacing"); } },
+    { key: "paragraph-indent", get label() { return Publr.t("Paragraph indent"); } },
   ],
   string: [
-    { key: "text-content", label: "Text content" },
-    { key: "font-family", label: "Font family" },
-    { key: "font-style", label: "Font style" },
+    { key: "text-content", get label() { return Publr.t("Text content"); } },
+    { key: "font-family", get label() { return Publr.t("Font family"); } },
+    { key: "font-style", get label() { return Publr.t("Font style"); } },
   ],
   boolean: [],
 };
@@ -1403,7 +1416,7 @@ function readEdit(): void {
   vars.editDescription = v.description ?? "";
   vars.editAll = scopes.length === 0;
   const has = (k: string) => scopes.length === 0 || scopes.includes(k) || (k.endsWith("-fill") && k !== "all-fills" && scopes.includes("all-fills"));
-  vars.editScopes = SCOPES[v.type].map((s) => ({ key: s.key, label: Publr.t(s.label), on: has(s.key), indent: !!s.indent }));
+  vars.editScopes = SCOPES[v.type].map((s) => ({ key: s.key, label: s.label, on: has(s.key), indent: !!s.indent }));
   vars.editCode = { web: v.code?.web ?? "", ios: v.code?.ios ?? "", android: v.code?.android ?? "" };
   if (vars.editCode.web || vars.editCode.ios || vars.editCode.android) vars.editCodeOpen = true;
   vars.editHidden = v.hidden === true;
